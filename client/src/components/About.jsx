@@ -7,13 +7,13 @@ const About = () => {
     const [activeTab, setActiveTab] = useState('skills');
 
     return (
-        <section id="about" className="bg-black py-16 text-white md:py-20">
+        <section id="about" className="bg-[#f8f6f3] pt-1 pb-10 text-[#1a1a1a] md:pt-2 md:pb-14">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex flex-col items-stretch gap-8 md:flex-row md:gap-6">
                     <div className="w-full max-w-sm md:w-[300px] lg:w-[330px] md:max-w-none mx-auto md:mx-0 shrink-0">
-                        <div className="relative h-[340px] overflow-hidden rounded-2xl border border-gray-800 bg-gray-900 shadow-2xl sm:h-[390px] md:h-[430px]">
+                        <div className="relative h-[340px] overflow-hidden rounded-2xl border border-gray-200 bg-gray-100 shadow-lg sm:h-[390px] md:h-[430px]">
                             <img
-                                src="/images/about.jpg"
+                                src="/images/about.jpeg"
                                 alt="About Pradeep"
                                 className="w-full h-full object-cover object-top transition-all duration-500"
                             />
@@ -23,16 +23,16 @@ const About = () => {
                     <div className="w-full max-w-3xl">
                         <p className="text-accent font-semibold mb-3">About Me</p>
                         <h2 className="mb-6 text-3xl font-bold md:text-4xl">AI/ML Engineer & Software Developer</h2>
-                        <p className="text-gray-400 mb-8 leading-relaxed">
+                        <p className="text-gray-600 mb-8 leading-relaxed">
                             I am a BE Computer Science graduate from SG Balekundri Institute of Technology, Belagavi, currently working as a Software Developer | AI/ML Engineer. I build practical AI systems across LLM applications, RAG, multi-agent workflows, computer vision, MLOps, APIs, and full-stack AI tools.
                         </p>
 
-                        <div className="mb-8 flex flex-wrap gap-x-4 gap-y-2 border-b border-gray-800 pb-2">
+                        <div className="mb-8 flex flex-wrap gap-x-4 gap-y-2 border-b border-gray-200 pb-2">
                             {['skills', 'experience', 'education', 'certifications'].map((tab) => (
                                 <button
                                     key={tab}
                                     onClick={() => setActiveTab(tab)}
-                                    className={`relative pb-2 text-base font-medium capitalize transition-colors duration-300 sm:text-lg ${activeTab === tab ? 'text-accent' : 'text-gray-400 hover:text-white'}`}
+                                    className={`relative pb-2 text-base font-semibold capitalize transition-colors duration-300 sm:text-lg ${activeTab === tab ? 'text-accent' : 'text-accent/60 hover:text-accent'}`}
                                 >
                                     {tab}
                                     {activeTab === tab && (
@@ -80,10 +80,10 @@ const About = () => {
                                 <MotionDiv initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6">
                                     <div>
                                         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-1 gap-2">
-                                            <h3 className="text-xl font-semibold text-white">B.E. in Computer Science & Engineering</h3>
-                                            <span className="text-accent text-sm font-medium">CGPA: 8.8</span>
+                                            <h3 className="text-accent font-semibold">B.E. in Computer Science & Engineering</h3>
+                                            <span className="text-gray-400 text-sm">CGPA: 8.8</span>
                                         </div>
-                                        <p className="text-gray-300">SG Balekundri Institute of Technology, Belagavi (VTU)</p>
+                                        <p className="text-gray-400 text-sm">SG Balekundri Institute of Technology, Belagavi (VTU)</p>
                                     </div>
                                 </MotionDiv>
                             )}
@@ -114,8 +114,8 @@ const InfoBlock = ({ title, text }) => (
 const TimelineItem = ({ title, date, points }) => (
     <div>
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-2 gap-2">
-            <h3 className="text-xl font-semibold text-white">{title}</h3>
-            <span className="text-accent text-sm font-medium">{date}</span>
+            <h3 className="text-accent font-semibold">{title}</h3>
+            <span className="text-gray-400 text-sm">{date}</span>
         </div>
         <ul className="list-disc list-inside text-gray-400 text-sm space-y-1">
             {points.map((point) => (
@@ -127,8 +127,8 @@ const TimelineItem = ({ title, date, points }) => (
 
 const Cert = ({ title, source }) => (
     <div className="border-l-2 border-accent pl-4">
-        <h3 className="text-white font-medium">{title}</h3>
-        <p className="text-gray-500 text-sm">{source}</p>
+        <h3 className="text-accent font-semibold">{title}</h3>
+        <p className="text-gray-400 text-sm">{source}</p>
     </div>
 );
 
