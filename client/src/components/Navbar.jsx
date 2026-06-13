@@ -34,24 +34,24 @@ const Navbar = () => {
     }, []);
 
     return (
-        <nav className="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-gray-800/80">
+        <nav className="fixed w-full z-50 bg-white/85 backdrop-blur-md border-b border-gray-200/80">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex h-16 items-center justify-between md:h-20">
                     <div className="flex-shrink-0 md:ml-8">
-                        <a href="#home" className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+                        <a href="#home" className="text-xl font-bold tracking-tight text-[#1a1a1a] sm:text-2xl">
                             Pradeep<span className="text-accent">S</span>
                         </a>
                     </div>
 
                     <div className="hidden md:flex items-center gap-5">
-                        <div className="flex items-center gap-1 rounded-full border border-gray-800 bg-[#0d0d0d]/80 px-1.5 py-1.5">
+                        <div className="flex items-center gap-1 rounded-full border border-gray-200 bg-gray-50/80 px-1.5 py-1.5">
                             {navLinks.map((link) => (
                                 <a
                                     key={link.name}
                                     href={link.href}
                                     className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${activeSection === link.href.replace('#', '')
-                                        ? 'bg-accent text-white shadow-[0_0_18px_rgba(255,0,79,0.28)]'
-                                        : 'text-gray-300 hover:text-accent'
+                                        ? 'bg-accent text-white shadow-[0_0_18px_rgba(139,94,74,0.28)]'
+                                        : 'text-gray-600 hover:text-accent'
                                         }`}
                                 >
                                     {link.name}
@@ -83,7 +83,7 @@ const Navbar = () => {
                     <div className="md:hidden">
                         <button
                             onClick={() => setIsOpen(!isOpen)}
-                            className="rounded-lg border border-gray-800 p-2 text-gray-300 hover:text-white focus:outline-none"
+                            className="rounded-lg border border-gray-300 p-2 text-gray-600 hover:text-[#1a1a1a] focus:outline-none"
                             aria-label="Toggle navigation"
                         >
                             {isOpen ? <HiX size={28} /> : <HiMenuAlt3 size={28} />}
@@ -96,7 +96,7 @@ const Navbar = () => {
                 <MotionDiv
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="md:hidden bg-black/95 border-b border-gray-800"
+                    className="md:hidden bg-white/95 border-b border-gray-200"
                 >
                     <div className="px-4 pt-3 pb-5 space-y-2">
                         {navLinks.map((link) => (
@@ -106,7 +106,7 @@ const Navbar = () => {
                                 onClick={() => setIsOpen(false)}
                                 className={`block rounded-lg px-4 py-3 text-base font-medium transition-colors ${activeSection === link.href.replace('#', '')
                                     ? 'bg-accent text-white'
-                                    : 'text-gray-300 hover:bg-[#111] hover:text-accent'
+                                    : 'text-gray-700 hover:bg-gray-100 hover:text-accent'
                                     }`}
                             >
                                 {link.name}

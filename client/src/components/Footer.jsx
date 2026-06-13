@@ -2,8 +2,8 @@ import { FaEnvelope, FaGithub, FaHeart, FaLinkedin, FaPhone } from 'react-icons/
 
 const Footer = () => {
     return (
-        <footer className="py-10 bg-[#0a0a0a] border-t border-gray-900 text-center">
-            <p className="text-gray-300 text-sm md:text-base mb-6 px-4">
+        <footer className="py-10 bg-[#f0ece8] border-t border-gray-200 text-center">
+            <p className="text-gray-600 text-sm md:text-base mb-6 px-4">
                 "Building useful AI starts with clear problems, clean systems, and consistent execution."
             </p>
 
@@ -15,7 +15,7 @@ const Footer = () => {
                 <FooterLink href="#contact" label="Contact" icon={<FaEnvelope />} />
             </div>
 
-            <p className="text-gray-500 flex items-center justify-center gap-2 px-4">
+            <p className="text-gray-400 flex items-center justify-center gap-2 px-4">
                 Made with <FaHeart className="text-accent" /> by Pradeep © {new Date().getFullYear()}
             </p>
         </footer>

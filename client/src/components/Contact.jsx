@@ -10,23 +10,37 @@ const Contact = () => {
         email: '',
         message: ''
     });
+    const [status, setStatus] = useState('idle');
 
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        const subject = encodeURIComponent(`Portfolio inquiry from ${formData.name}`);
-        const body = encodeURIComponent(`${formData.message}\n\nFrom: ${formData.name}\nEmail: ${formData.email}`);
-        window.location.href = `mailto:pradeep.s0636@gmail.com?subject=${subject}&body=${body}`;
+        setStatus('sending');
+
+        try {
+            const res = await fetch('https://formspree.io/f/mjgdpbwp', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData),
+            });
+
+            if (!res.ok) throw new Error('Server error');
+
+            setStatus('success');
+            setFormData({ name: '', email: '', message: '' });
+        } catch {
+            setStatus('error');
+        }
     };
 
     return (
-        <section id="contact" className="bg-black py-16 text-white">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="contact" className="bg-[#f8f6f3] pt-1 pb-10 text-[#1a1a1a] md:pt-2 md:pb-14">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <h2 className="mb-8 text-center text-3xl font-bold md:text-4xl">Let's Work Together</h2>
-                <p className="text-gray-400 text-center max-w-2xl mx-auto mb-20">
+                <p className="text-gray-500 text-center max-w-2xl mx-auto mb-20">
                     Open to software developer, AI/ML engineer, full-stack AI, and applied ML opportunities.
                 </p>
 
@@ -43,7 +57,7 @@ const Contact = () => {
                             <ContactItem icon={<FaMapMarkerAlt size={18} />} label="Location" text="Belagavi, Karnataka, India" />
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-medium text-gray-400">
+                        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-medium text-gray-500">
                             <a href="https://github.com/PradeepSomannavar" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-accent transition-colors" aria-label="GitHub">
                                 <FaGithub size={18} /> GitHub
                             </a>
@@ -71,7 +85,7 @@ const Contact = () => {
                                     onChange={handleChange}
                                     placeholder="Your Name"
                                     required
-                                    className="w-full bg-black border border-gray-800 rounded-lg px-4 py-3.5 text-sm focus:outline-none focus:border-accent transition-colors"
+                                    className="w-full bg-white border border-gray-300 rounded-lg px-4 py-3.5 text-sm text-[#1a1a1a] focus:outline-none focus:border-accent transition-colors placeholder:text-gray-400"
                                 />
                                 <input
                                     type="email"
@@ -80,7 +94,7 @@ const Contact = () => {
                                     onChange={handleChange}
                                     placeholder="Your Email"
                                     required
-                                    className="w-full bg-black border border-gray-800 rounded-lg px-4 py-3.5 text-sm focus:outline-none focus:border-accent transition-colors"
+                                    className="w-full bg-white border border-gray-300 rounded-lg px-4 py-3.5 text-sm text-[#1a1a1a] focus:outline-none focus:border-accent transition-colors placeholder:text-gray-400"
                                 />
                             </div>
                             <textarea
@@ -90,14 +104,21 @@ const Contact = () => {
                                 placeholder="Your Message"
                                 rows="5"
                                 required
-                                className="w-full bg-black border border-gray-800 rounded-lg px-4 py-3.5 text-sm focus:outline-none focus:border-accent transition-colors resize-none"
+                                className="w-full bg-white border border-gray-300 rounded-lg px-4 py-3.5 text-sm text-[#1a1a1a] focus:outline-none focus:border-accent transition-colors resize-none placeholder:text-gray-400"
                             ></textarea>
 
+                            {status === 'success' && (
+                                <p className="text-green-400 text-sm">Message sent successfully!</p>
+                            )}
+                            {status === 'error' && (
+                                <p className="text-red-400 text-sm">Failed to send. Try again later.</p>
+                            )}
                             <button
                                 type="submit"
-                                className="bg-accent text-white px-8 py-3 rounded-lg font-semibold hover:bg-[#d40042] transition-all duration-300 inline-flex items-center justify-center space-x-2 w-full md:w-auto hover:-translate-y-0.5"
+                                disabled={status === 'sending'}
+                                className="bg-accent text-white px-8 py-3 rounded-lg font-semibold hover:bg-[#6d4738] transition-all duration-300 inline-flex items-center justify-center space-x-2 w-full md:w-auto hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
                             >
-                                <span>Send Message</span>
+                                <span>{status === 'sending' ? 'Sending...' : 'Send Message'}</span>
                                 <FaPaperPlane />
                             </button>
                         </form>
@@ -115,8 +136,8 @@ const ContactItem = ({ icon, label, text, href }) => {
                 {icon}
             </div>
             <div className="min-w-0">
-                <p className="text-gray-500 text-xs uppercase tracking-wide leading-none">{label}</p>
-                <p className="mt-2 text-base text-gray-200 leading-tight break-all">{text}</p>
+                                <p className="text-gray-500 text-xs uppercase tracking-wide leading-none">{label}</p>
+                                <p className="mt-2 text-base text-gray-700 leading-tight break-all">{text}</p>
             </div>
         </div>
     );
