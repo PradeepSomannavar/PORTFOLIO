@@ -1,9 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  background-color: #000000;
-  color: #ffffff;
-  color-scheme: dark;
+  background-color: #f8f6f3;
+  color: #1a1a1a;
 }
 
 body {
@@ -13,7 +12,7 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #000000;
+  background-color: #f8f6f3;
   overflow-x: hidden;
 }
 
@@ -23,31 +22,30 @@ code {
 }
 
 .text-accent {
-  color: #ff004f;
+  color: #8b5e4a;
 }
 
 .bg-accent {
-  background-color: #ff004f;
+  background-color: #8b5e4a;
 }
 
 .border-accent {
-  border-color: #ff004f;
+  border-color: #8b5e4a;
 }
 
-/* Custom Scrollbar for Dark Theme */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #1a1a1a;
+  background: #e8e4df;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #ff004f;
+  background: #8b5e4a;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #d40042;
+  background: #6d4738;
 }
