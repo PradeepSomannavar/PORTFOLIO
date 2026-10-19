@@ -2,7 +2,6 @@ import { useEffect, useState, type ReactNode } from 'react';
 
 type Project = {
   name: string;
-  subtitle: string;
   description: string;
   tags: string[];
   url: string;
@@ -12,42 +11,33 @@ type Project = {
 type IconProps = { name: string; size?: number };
 type SocialLinkProps = { href: string; label: string; icon: string };
 type ExperienceCardProps = { initials: string; title: string; role: string; period: string; detail: string; logo?: string };
-type ProjectCardProps = { project: Project; variant?: 'featured' | 'project' };
+type ProjectCardProps = { project: Project };
 type BottomNavigationProps = { active: string };
 
 const projects = [
-  { name: 'Philomathic', subtitle: 'Autonomous Multi-Agent Research Engine', description: 'Gathers context, analyzes information, and produces structured insights through coordinated AI agents.', tags: ['Python', 'LangChain', 'Multi-agent'], url: 'https://github.com/PradeepSomannavar/Philomathic-An-Autonomous-Multi-Agent-Research-Engine', demo: 'https://philomathic.streamlit.app/' },
-  { name: 'NetFilterX-DPI', subtitle: 'Deep Packet Inspection & Security Dashboard', description: 'A multi-threaded packet inspection project with traffic classification, TLS SNI analysis, and a React security dashboard.', tags: ['Networking', 'Security', 'React'], url: 'https://github.com/PradeepSomannavar/NetFilterX-DPI' },
-  { name: 'CARSCANAI', subtitle: 'AI-assisted vehicle inspection', description: 'An AI-powered car scanning application exploring damage analysis and computer-vision inspection workflows.', tags: ['Python', 'Computer vision', 'AI/ML'], url: 'https://github.com/PradeepSomannavar/CARSCANAI_APP' },
-  { name: 'MedInfer', subtitle: 'Healthcare inference project', description: 'AI-assisted health analysis built around clinical prediction and structured decision-support workflows.', tags: ['Python', 'Healthcare AI', 'Machine learning'], url: 'https://github.com/PradeepSomannavar/MedInfer' },
-  { name: 'Property Document Verifier', subtitle: 'AI-powered property document checks', description: 'Extracts key information from records and supports property-document verification workflows.', tags: ['Document AI', 'OCR', 'Verification'], url: 'https://github.com/PradeepSomannavar/ai-powered-property-document-verifier' },
-  { name: 'CI/CD for Machine Learning', subtitle: 'Automated model delivery workflow', description: 'A GitHub Actions pipeline to train, validate, package, and deploy a drug-classification model.', tags: ['MLOps', 'GitHub Actions', 'Hugging Face'], url: 'https://github.com/PradeepSomannavar/CICD-for-MachineLearning' },
-  { name: 'NetSentryML', subtitle: 'Machine learning for network security', description: 'Explores traffic analysis, anomaly detection, and intelligent monitoring for network security.', tags: ['Python', 'Cybersecurity', 'Anomaly detection'], url: 'https://github.com/PradeepSomannavar/NetSentryML' },
-  { name: 'Netflix Recommendation', subtitle: 'Data analysis & recommendations', description: 'An EDA and NLP recommendation workflow using content metadata and similarity.', tags: ['Python', 'NLP', 'Data analysis'], url: 'https://github.com/PradeepSomannavar/Netflix-Data-Analysis-and-Recommendation-System' },
-  { name: 'DeepLearning', subtitle: 'Neural network experiments', description: 'Learning implementations and model-training experiments for deep-learning concepts.', tags: ['Python', 'Deep learning', 'Neural networks'], url: 'https://github.com/PradeepSomannavar/DeepLearning' },
-  { name: 'NLP End-to-End Learning', subtitle: 'A practical NLP learning repository', description: 'Text preprocessing, feature extraction, modelling, and evaluation workflows.', tags: ['Python', 'NLP', 'Machine learning'], url: 'https://github.com/PradeepSomannavar/nlp-end-to-end-learning' },
-  { name: 'QuickBlog', subtitle: 'AI-assisted blogging platform', description: 'A full-stack blogging platform foundation with AI integration and publishing workflows.', tags: ['MERN', 'AI integration', 'Full stack'], url: 'https://github.com/PradeepSomannavar/QuickBlog' },
-  { name: 'Car Damage Detection', subtitle: 'Computer vision for vehicle assessment', description: 'A vision project to detect and classify damaged vehicle regions for inspection.', tags: ['Python', 'Computer vision', 'Deep learning'], url: 'https://github.com/PradeepSomannavar/CarDamageDetection' },
-  { name: 'KakeWalk', subtitle: 'Bakery and food storefront', description: 'A customer-facing web experience focused on product discovery and responsive browsing.', tags: ['Web app', 'UI design', 'Responsive'], url: 'https://github.com/PradeepSomannavar/KakeWalk' },
-  { name: 'Clinic AI Landing Page', subtitle: 'Healthcare product presentation', description: 'A responsive landing-page concept for an AI-powered clinic platform.', tags: ['React', 'Healthcare', 'Frontend'], url: 'https://github.com/PradeepSomannavar/clinic-ai-landing-page' },
-  { name: 'Suraksha AI', subtitle: 'Flood and landslide risk prediction', description: 'An interactive risk-assessment project based on environmental signals.', tags: ['Python', 'Streamlit', 'Predictive analytics'], url: 'https://github.com/PradeepSomannavar/Suraksha-ai' },
+  { name: 'Nura', description: 'Clinical Q&A grounded in medical PDFs, with FAISS semantic retrieval, source citations, SQLite-backed hybrid conversation memory, and medical-query guardrails. Exposes FastAPI and Streamlit interfaces with Gemini-to-Groq fallback and SSE streaming.', tags: ['Python', 'FastAPI', 'FAISS', 'RAG', 'SQLite', 'SSE', 'Gemini', 'Groq'], url: 'https://github.com/PradeepSomannavar/Nura' },
+  { name: 'Philomathic', description: 'A LangGraph-orchestrated multi-agent research workflow that searches the web with Tavily, extracts source pages, drafts structured reports, and runs a critic step to review results in a Streamlit interface.', tags: ['Python', 'LangChain', 'LangGraph', 'Tavily API', 'BeautifulSoup', 'Streamlit'], url: 'https://github.com/PradeepSomannavar/Autonomous-Multi-Agent-Research-Engine', demo: 'https://philomathic.streamlit.app/' },
+  { name: 'NetworkFilter-DPI', description: 'A packet-capture inspection system with a Python DPI engine and FastAPI service. Classifies traffic using TLS SNI and HTTP Host data, applies configurable blocking rules, and presents analysis in a React dashboard with PDF reporting.', tags: ['Python', 'FastAPI', 'React', 'dpkt', 'TLS SNI', 'HTTP'], url: 'https://github.com/PradeepSomannavar/NetworkFilter-DPI' },
+  { name: 'OpenCode Agent Harness', description: 'A TypeScript engineering toolkit for OpenCode that packages specialized agents, skills, commands, plugins, and tools, with workflows for evaluation, security review, RAG, and observability.', tags: ['TypeScript', 'OpenCode', 'Agents', 'Plugins', 'Evaluation', 'Security'], url: 'https://github.com/PradeepSomannavar/opencode-agent-harness' },
+  { name: 'CarScan AI', description: 'A vehicle-damage workflow combining YOLOv8 image detection with LangGraph agents for repair-cost research. Includes a FastAPI backend, Tavily web search, Expo/React Native app, SSE updates, and generated PDF reports.', tags: ['Python', 'YOLOv8', 'FastAPI', 'LangGraph', 'Tavily API', 'React Native', 'SSE'], url: 'https://github.com/PradeepSomannavar/CARSCANAI_APP' },
 ];
 
 const skillGroups = [
-  { name: 'AI/ML/LLM', skills: ['LangChain', 'LangGraph', 'PyTorch', 'Scikit-learn', 'FAISS', 'RAG', 'QLoRA', 'Word2Vec'] },
-  { name: 'Languages', skills: ['Python', 'SQL', 'Java', 'JavaScript'] },
-  { name: 'Backend & Apps', skills: ['FastAPI', 'Flask', 'Streamlit', 'REST APIs', 'React', 'Node.js'] },
-  { name: 'Cloud & Tools', skills: ['AWS EC2', 'S3', 'CloudFront', 'GitHub Actions', 'Git', 'Postman'] },
+  { name: 'AI / ML / LLM', skills: ['Computer Vision', 'OCR', 'Vision-Language Models (VLMs)', 'Large Language Models (LLMs)', 'Agentic AI', 'Multi-Agent Systems', 'Retrieval-Augmented Generation (RAG)', 'LangGraph', 'PyTorch', 'LangChain', 'Transformers', 'BERT', 'PEFT', 'Bitsandbytes', 'YOLOv8', 'Scikit-learn', 'Natural Language Processing (NLP)', 'NLTK', 'Pandas', 'OpenCV'] },
+  { name: 'Languages', skills: ['Python', 'SQL', 'JavaScript', 'TypeScript', 'Java', 'C'] },
+  { name: 'Backend & Frontend', skills: ['FastAPI', 'Flask', 'React', 'Vue.js', 'React Native', 'Streamlit', 'Gradio', 'Celery', 'REST APIs', 'Server-Sent Events (SSE)'] },
+  { name: 'Databases & Vector Stores', skills: ['Redis', 'MySQL', 'PostgreSQL', 'MongoDB', 'SQLite', 'FAISS', 'Qdrant', 'ChromaDB'] },
+  { name: 'Cloud, DevOps & Tools', skills: ['Docker', 'AWS EC2', 'Amazon S3', 'Amazon CloudFront', 'Git', 'GitHub Actions', 'CI/CD', 'Hugging Face', 'Jupyter Notebook', 'Postman', 'Selenium', 'BeautifulSoup', 'Scapy', 'Tavily API'] },
 ];
 
 function skillIcon(skill: string): string {
   const value = skill.toLowerCase();
   if (value.includes('python')) return 'terminal';
-  if (value.includes('react') || value.includes('javascript') || value.includes('java')) return 'code';
-  if (value.includes('node') || value.includes('api') || value.includes('flask')) return 'server';
-  if (value.includes('aws') || value.includes('cloud')) return 'cloud';
-  if (value.includes('sql') || value.includes('faiss')) return 'database';
-  if (value.includes('ai') || value.includes('ml') || value.includes('torch') || value.includes('rag')) return 'brain';
+  if (value.includes('react') || value.includes('javascript') || value.includes('typescript')) return 'code';
+  if (value.includes('api') || value.includes('fastapi') || value.includes('celery') || value.includes('streamlit')) return 'server';
+  if (value.includes('aws') || value.includes('cloud') || value.includes('docker')) return 'cloud';
+  if (value.includes('sql') || value.includes('redis') || value.includes('mysql') || value.includes('sqlite') || value.includes('faiss')) return 'database';
+  if (value.includes('vision') || value.includes('ocr') || value.includes('agent') || value.includes('language model') || value.includes('rag') || value.includes('langchain') || value.includes('langgraph') || value.includes('yolo') || value.includes('opencv') || value.includes('torch') || value.includes('transformer') || value.includes('scikit') || value.includes('natural language') || value.includes('pandas')) return 'brain';
   return 'package';
 }
 
@@ -97,11 +87,11 @@ function SocialLink({ href, label, icon }: SocialLinkProps) {
 }
 
 function ExperienceCard({ initials, title, role, period, detail, logo }: ExperienceCardProps) {
-  return <div className="experience-item"><div className="company-mark" aria-hidden="true">{logo ? <img src={logo} alt=""/> : initials}</div><article className="experience-card"><div className="experience-head"><div className="company-title"><h3>{title}</h3>{title === 'VRIF' && <span className="experience-badge">AI / ML</span>}</div><div className="experience-meta"><time>{period}</time></div></div><p className="mono-role">{role}</p><p className="experience-detail">{detail}</p></article></div>;
+  return <div className="experience-item"><div className="company-mark" aria-hidden="true">{logo ? <img src={logo} alt=""/> : initials}</div><article className="experience-card"><div className="experience-head"><div className="company-title"><h3>{title}</h3></div><div className="experience-meta"><time>{period}</time></div></div><p className="mono-role">{role}</p><p className="experience-detail">{detail}</p></article></div>;
 }
 
-function ProjectCard({ project, variant = 'project' }: ProjectCardProps) {
-  return <article className={`project-card ${variant === 'featured' ? 'featured-project-card' : ''}`}><div className="project-card-head"><a href={project.url} target="_blank" rel="noreferrer" className="project-title"><span>{project.name}</span>{variant === 'featured' ? <span className="featured-external" aria-hidden="true">↗</span> : <span className="project-link-indicator" aria-label="External project link"/>}</a></div><p className="project-description">{project.description}</p><div className="tag-list">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></article>;
+function ProjectCard({ project }: ProjectCardProps) {
+  return <article className="project-card"><div className="project-card-head"><a href={project.url} target="_blank" rel="noreferrer" className="project-title"><span>{project.name}</span><span className="project-link-indicator" aria-label="External project link"/></a></div><p className="project-description">{project.description}</p><div className="tag-list">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></article>;
 }
 
 function BottomNavigation({ active }: BottomNavigationProps) {
@@ -131,7 +121,7 @@ function BottomNavigation({ active }: BottomNavigationProps) {
 
   return <>
     <nav className="bottom-nav" aria-label="Page sections">
-      {sections.map(item => <a key={item.id} href={`#${item.id}`} className={active === item.id ? 'nav-item active' : 'nav-item'}><Icon name={item.icon} size={18}/><span>{item.label}</span></a>)}
+      {sections.filter(item => item.id !== 'contact').map(item => <a key={item.id} href={`#${item.id}`} className={active === item.id ? 'nav-item active' : 'nav-item'}><Icon name={item.icon} size={18}/><span>{item.label}</span></a>)}
     </nav>
     {menuOpen && <div className="command-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) setMenuOpen(false); }}>
       <section className="command-dialog" role="dialog" aria-modal="true" aria-label="Command menu">
@@ -148,10 +138,9 @@ function BottomNavigation({ active }: BottomNavigationProps) {
 export default function App() {
   const [active, setActive] = useState('top');
   const [aboutExpanded, setAboutExpanded] = useState(false);
-  const [showAll, setShowAll] = useState(false);
   const [selectedSkillGroup, setSelectedSkillGroup] = useState<string | null>(null);
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
-  const visibleProjects = showAll ? projects.slice(2) : projects.slice(2, 6);
+  const visibleProjects = projects;
   const allSkills = skillGroups.flatMap(group => group.skills);
   const visibleSkills = selectedSkillGroup
     ? skillGroups.find(group => group.name === selectedSkillGroup)?.skills ?? []
@@ -175,25 +164,23 @@ export default function App() {
     return () => { observer.disconnect(); window.removeEventListener('scroll', handleScroll); };
   }, []);
 
-  const card = (project: Project, variant: 'featured' | 'project' = 'project') => <ProjectCard key={project.name} project={project} variant={variant} />;
+  const card = (project: Project) => <ProjectCard key={project.name} project={project} />;
 
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
     <main className="page" id="main">
       <section className="intro" id="top" aria-labelledby="name-heading">
         <div className="intro-copy"><h1 id="name-heading">Pradeep Somannavar</h1><p className="tagline">Software Developer, AI/ML Engineer</p><div className="social-row"><SocialLink href="mailto:pradeep.s0636@gmail.com" label="Email" icon="mail"/><SocialLink href="https://github.com/PradeepSomannavar" label="GitHub" icon="github"/><SocialLink href="https://www.linkedin.com/in/pradeep-somannavar" label="LinkedIn" icon="linkedin"/><a className="resume-link" href="/assets/Pradeep_Somannavar_Resume.pdf" download><Icon name="cv" size={15}/> CV</a></div></div>
-        <img className="profile-photo" src="/assets/about.jpeg" alt="Pradeep Somannavar"/>
+         <img className="profile-photo" src="/assets/pradeepbs.png" alt="Pradeep Somannavar"/>
       </section>
 
-      <section className="content-section about-section" id="about"><h2>About</h2><p className="about-text">I am a B.E. Computer Science graduate from SG Balekundri Institute of Technology, Belagavi, currently working as a Software Developer and AI/ML Engineer. I build practical AI systems across LLM applications, RAG, multi-agent workflows, computer vision, MLOps, APIs, and full-stack AI tools. My approach: useful AI starts with clear problems, clean systems, and consistent execution.</p><button className="more-about" type="button" aria-expanded={aboutExpanded} onClick={() => setAboutExpanded(!aboutExpanded)}><Icon name="cv" size={15}/>{aboutExpanded ? 'Show Less' : 'More About Me'}</button>{aboutExpanded && <div className="about-more-content"><h3>What I work on</h3><p>My work spans applied machine learning, LLM-powered applications, backend APIs, and full-stack product development. I focus on turning technical ideas into practical, usable systems.</p><p>Currently based in Belagavi, Karnataka. I completed a B.E. in Computer Science &amp; Engineering at SG Balekundri Institute of Technology (VTU).</p></div>}</section>
+      <section className="content-section about-section" id="about"><h2>About</h2><p className="about-text">Working with Computer Vision, OCR, Vision-Language Models, and Agentic Systems to build practical AI applications. Currently exploring how visual understanding and intelligent agents can work together to automate complex tasks. Interested in experimenting with new models, designing reliable AI workflows, and taking AI projects from initial prototypes to production-ready systems.</p><button className="more-about" type="button" aria-expanded={aboutExpanded} onClick={() => setAboutExpanded(!aboutExpanded)}><Icon name="cv" size={15}/>{aboutExpanded ? 'Show Less' : 'More About Me'}</button>{aboutExpanded && <div className="about-more-content"><h3>What I Work On</h3><ul className="about-work-list"><li><strong>Computer Vision:</strong> Image processing, document image analysis, layout understanding, and visual information extraction.</li><li><strong>OCR &amp; Document Intelligence:</strong> Text extraction, document parsing, field identification, and validation of extracted information.</li><li><strong>Vision-Language Models (VLMs):</strong> Multimodal document understanding, visual question answering, and extracting structured information from complex documents.</li><li><strong>Agentic AI:</strong> Tool-using agents, multi-step reasoning, workflow orchestration, and automated verification pipelines.</li><li><strong>Generative AI &amp; LLMs:</strong> LLM integration, structured outputs, prompt engineering, and context-aware information processing.</li><li><strong>AI System Design:</strong> End-to-end AI pipelines, model integration, API development, and scalable system architectures.</li><li><strong>AI Testing &amp; Evaluation:</strong> Output validation, accuracy assessment, failure analysis, and reliability testing of AI systems.</li></ul></div>}</section>
 
-      <section className="content-section work-section" id="work"><h2>Work Experience</h2><div className="experience-list"><ExperienceCard initials="PS" logo="/assets/mymane.jpg" title="Software Developer" role="AI/ML Engineer" period="Current" detail="Building software and applied AI/ML systems across backend APIs, model workflows, and full-stack delivery."/><ExperienceCard initials="V" logo="/assets/vrif.jpg" title="VRIF" role="AI/ML Intern" period="Aug 2025 – May 2026" detail="Worked on LLM applications, machine-learning pipelines, computer vision, and full-stack AI systems."/></div></section>
+      <section className="content-section work-section" id="work"><h2>Experience</h2><div className="experience-list"><ExperienceCard initials="MM" logo="/assets/mymane.jpg" title="MyMane" role="AI/ML Engineer & Software Developer" period="May 2026 – Present" detail="Building intelligence system using computer vision, OCR, vision-language models, and agentic workflows, alongside backend services and full-stack application development."/><ExperienceCard initials="V" logo="/assets/vrif.jpg" title="VRIF, VTU" role="AI/ML Intern" period="August 2025 – May 2026" detail="Worked on applied AI/ML projects involving model development, experimentation, data processing, and integrating machine learning capabilities into software applications."/></div></section>
 
-      <section className="content-section featured-section"><div className="section-heading-row"><h2>Featured Open Source Work</h2></div><div className="project-grid featured-grid">{projects.slice(0, 2).map(project => card(project, 'featured'))}</div></section>
+      <section className="content-section skills-section" id="skills"><h2>Skills</h2><div className="skill-category-list"><button type="button" className={selectedSkillGroup === null ? 'skill-category selected' : 'skill-category'} aria-pressed={selectedSkillGroup === null} onClick={() => { setSelectedSkillGroup(null); setSelectedSkill(null); }}><Icon name="aperture" size={15}/> All Skills <b>{allSkills.length}</b></button>{skillGroups.map(group => <button key={group.name} type="button" className={selectedSkillGroup === group.name ? 'skill-category selected' : 'skill-category'} aria-pressed={selectedSkillGroup === group.name} onClick={() => { setSelectedSkillGroup(selectedSkillGroup === group.name ? null : group.name); setSelectedSkill(null); }}><Icon name={group.name === 'AI / ML / LLM' ? 'brain' : group.name === 'Languages' ? 'code' : group.name === 'Cloud, DevOps & Tools' ? 'cloud' : group.name === 'Databases & Vector Stores' ? 'database' : 'server'} size={15}/> {group.name} <b>{group.skills.length}</b></button>)}</div><div className="skill-cloud">{visibleSkills.map((skill, index) => <button key={`${skill}-${index}`} type="button" className={selectedSkill === skill ? 'skill-chip selected' : 'skill-chip'} onClick={() => setSelectedSkill(selectedSkill === skill ? null : skill)} aria-pressed={selectedSkill === skill}><Icon name={skillIcon(skill)} size={14}/>{skill}</button>)}</div><p className="skill-count">Showing {visibleSkills.length} {selectedSkillGroup ? `skills in ${selectedSkillGroup}` : 'total skills'}</p></section>
 
-      <section className="content-section skills-section" id="skills"><h2>Skills</h2><div className="skill-category-list"><button type="button" className={selectedSkillGroup === null ? 'skill-category selected' : 'skill-category'} aria-pressed={selectedSkillGroup === null} onClick={() => { setSelectedSkillGroup(null); setSelectedSkill(null); }}><Icon name="aperture" size={15}/> All Skills <b>{allSkills.length}</b></button>{skillGroups.map(group => <button key={group.name} type="button" className={selectedSkillGroup === group.name ? 'skill-category selected' : 'skill-category'} aria-pressed={selectedSkillGroup === group.name} onClick={() => { setSelectedSkillGroup(selectedSkillGroup === group.name ? null : group.name); setSelectedSkill(null); }}><Icon name={group.name === 'AI/ML/LLM' ? 'brain' : group.name === 'Languages' ? 'code' : group.name === 'Cloud & Tools' ? 'cloud' : 'server'} size={15}/> {group.name} <b>{group.skills.length}</b></button>)}</div><div className="skill-cloud">{visibleSkills.map((skill, index) => <button key={`${skill}-${index}`} type="button" className={selectedSkill === skill ? 'skill-chip selected' : 'skill-chip'} onClick={() => setSelectedSkill(selectedSkill === skill ? null : skill)} aria-pressed={selectedSkill === skill}><Icon name={skillIcon(skill)} size={14}/>{skill}</button>)}</div><p className="skill-count">Showing {visibleSkills.length} {selectedSkillGroup ? `skills in ${selectedSkillGroup}` : 'total skills'}</p><div className="certifications"><h3>Certifications</h3><p>Oracle Certified AI Foundations Associate · AI and Machine Learning · Python Programming · Deep Learning</p></div></section>
-
-      <section className="content-section projects-section" id="projects"><div className="section-heading-row"><h2>Projects</h2><span className="muted-caption">Showing {visibleProjects.length} of {projects.length - 2}</span></div><div className="project-grid project-list">{visibleProjects.map(project => card(project))}</div>{!showAll && <button className="show-more" type="button" onClick={() => setShowAll(true)}>Show more projects <span>⌄</span></button>}</section>
+      <section className="content-section projects-section" id="projects"><div className="section-heading-row"><h2>Projects</h2><div className="projects-heading-actions"><span className="muted-caption">Showing {visibleProjects.length} projects</span><a className="projects-more-link" href="https://github.com/PradeepSomannavar" target="_blank" rel="noreferrer" aria-label="View more projects on GitHub">View More <Icon name="github" size={14}/></a></div></div><div className="project-grid project-list">{visibleProjects.map(project => card(project))}</div></section>
 
       <section className="content-section education-section" id="education"><h2>Education</h2><article className="education-card"><img className="education-logo" src="/assets/SGBIT.png" alt="S.G. Balekundri Institute of Technology logo"/><div className="education-copy"><h3>B.E. in Computer Science &amp; Engineering</h3><p>SG Balekundri Institute of Technology, Belagavi (VTU)</p></div><div className="education-meta"><span>2022 – 2026</span><strong>CGPA: 8.8</strong></div></article></section>
 
